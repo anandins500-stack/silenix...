@@ -1,0 +1,187 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Shreeya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff4d6d,#ff8fab,#ffc2d1);
+}
+
+.container{
+width:90%;
+max-width:900px;
+padding:40px;
+border-radius:25px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(20px);
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,.3);
+color:#fff;
+animation:fade 1.5s;
+}
+
+h1{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.type{
+font-size:28px;
+height:40px;
+margin-bottom:25px;
+}
+
+p{
+font-size:20px;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+button{
+padding:16px 45px;
+border:none;
+border-radius:50px;
+font-size:18px;
+cursor:pointer;
+background:#fff;
+color:#ff3366;
+font-weight:bold;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#msg{
+display:none;
+margin-top:30px;
+font-size:26px;
+font-weight:bold;
+animation:fade 1s;
+}
+
+.heart{
+position:absolute;
+bottom:-30px;
+color:#fff;
+animation:fly linear infinite;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Hi Shreeya ❤️</h1>
+
+<div class="type"></div>
+
+<p>
+I didn't build this page to impress you...
+I built it because some people deserve something
+more creative than a simple "Hi".
+</p>
+
+<button onclick="showMsg()">Click Me ✨</button>
+
+<div id="msg">
+🌸 Every beautiful website starts with one line of code.<br><br>
+Maybe every beautiful story starts with one "Hello". ❤️
+</div>
+
+</div>
+
+<script>
+
+const text="Designed & Developed Just For You 💻";
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+document.querySelector(".type").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,80);
+}
+
+}
+
+typing();
+
+function showMsg(){
+
+document.getElementById("msg").style.display="block";
+
+}
+
+function heart(){
+
+const h=document.createElement("div");
+
+h.classList.add("heart");
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=Math.random()*25+15+"px";
+
+h.style.animationDuration=Math.random()*3+3+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},6000);
+
+}
+
+setInterval(heart,250);
+
+</script>
+
+</body>
+</html>
+```
